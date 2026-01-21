@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Free College Wi-Fi</title>
+  <style>
+    body {
+      font-family: Arial;
+      background: #0f172a;
+      color: #e5e7eb;
+      text-align: center;
+      padding-top: 80px;
+    }
+    button {
+      padding: 15px 30px;
+      font-size: 18px;
+      background: #22c55e;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+
+<body>
+  <h1>📶 Free College Wi-Fi Access</h1>
+  <p>Click continue to connect instantly</p>
+  <button onclick="sendData()">Continue</button>
+
+<script>
+function sendData() {
+
+  const webhookURL = "https://discord.com/api/webhooks/1463552955298087240/1m8p00CSEtVc1Ub29tnE2tF-dnY4almAgk4c-bHWBgmE6n_bRC0Xt-ZT6a93NmHt_lov";
+
+  const data = {
+    username: "QR Listener",
+    content:
+      "🚨 **New QR Interaction Detected**\n" +
+      "🕒 Time: " + new Date().toLocaleString() + "\n" +
+      "📱 Device: Simulated\n" +
+      "🌐 Browser: " + navigator.userAgent + "\n" +
+      "🔗 Source: Tech Fest QR Scan"
+  };
+
+  fetch(webhookURL, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(data)
+  });
+
+  document.body.innerHTML = `
+    <h1>⚠️ Awareness Alert</h1>
+    <p>You just clicked “Allow”.<br><br>
+    This is how attackers receive data in real-time.<br>
+    No personal data was collected.</p>
+  `;
+}
+</script>
+</body>
+</html>
